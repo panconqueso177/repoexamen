@@ -85,7 +85,7 @@ function render() {
     const left = remainingMinutes(used, p.budget)
     return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
       '<div class="track"><div class="'+status(percent)+'" style="width:'+Math.min(100,percent)+'%"></div></div>'+
-      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h · '+(left ? 'Restan '+duration(left) : 'Presupuesto agotado')+'</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div></article>'
+      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h · '+(left ? 'Faltan '+duration(left) : 'Presupuesto agotado')+'</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
